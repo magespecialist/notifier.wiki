@@ -8,4 +8,4 @@
 
 # For developers
 
-[[developers/Basic]]
+[[developers-Basic]]
