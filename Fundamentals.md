@@ -36,3 +36,14 @@ Channels can be directly added from Magento backend.
 3. Fill in the general information paying attention to **identifier uniqueness**.
 Identifiers should be **alphanumeric only** and **without spaces**.
 4. Each adapter may require some additional and specific parameter. Check the adapter's guide if you need further information.
+
+### Testing a channel
+
+After a channel is configured, you may want to test it to make sure everything is fine.
+
+You can use the test message feature:
+
+<img src="images/channels/test_message.png" />
+
+If you correctly configured you channel you should receive a test message in few seconds.
+
