@@ -3,9 +3,7 @@
 MSP Notifier comes with a set of ready adapter provided by `msp/module-notifier-core-adapters`, but if you need to write your own
 adapter, you can do it and inject it via DI in the main engine.
 
-Check `msp/module-notifier-core-adapters` and `msp/module-notifier-admin-push-adapter` for implementation examples.
-
-Click [here](//github.com/magespecialist/notifier-core-adapters) to see a full working example. 
+> Click [here](//github.com/magespecialist/notifier-core-adapters) to see a full working example. 
 
 ## How to write it
 
@@ -25,7 +23,7 @@ It usually has a single `execute` public method with the following prototype:
 
 `public function execute(string $message, array $params = []): bool`
 
-Check [Telegram Adapter](//github.com/magespecialist/notifier-core-adapters/blob/master/Model/AdapterEngine/Telegram.php) for a working example.
+> Check [Telegram Adapter](//github.com/magespecialist/notifier-core-adapters/blob/master/Model/AdapterEngine/Telegram.php) for a working example.
 
 This method **MUST** do three fundamental tasks:
 
@@ -49,9 +47,9 @@ array(
 )
 ```
 
-Check [Channels section](./Fundamentals#channels) for further information on channels configuration.
+> Check [Channels section](./Fundamentals#channels) for further information on channels configuration.
 
-See the following chapter to understand how to define adapter specific parameters.
+> See the following chapter to understand how to define adapter specific parameters.
 
 ## Form Modifier for custom parameters
 
@@ -85,7 +83,8 @@ Your custom DataProvider class must:
 - Define a `modifyMeta` and `modifyData` as required by Magento Modifiers.
 
 Your parameters specific list and configuration will be provided as UI Form component structure, from `modifyMeta` method.
-Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/Ui/DataProvider/Form/Channel/Modifier/Telegram.php) to see a working example.
+
+> Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/Ui/DataProvider/Form/Channel/Modifier/Telegram.php) to see a working example.
 
 Additional parameters will be automatically added to your channel configuration page when your adapter will be selected.
 
@@ -176,4 +175,4 @@ Example:
 
 This will register a new adapter with code `my_custom_adapter` that will be automatically available in your adapters list.
 
-Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/etc/di.xml) for a working example.
+> Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/etc/di.xml) for a working example.

@@ -27,5 +27,11 @@ public function execute()
 }
 ``` 
 
-In the previous example we assume the channel `my_channel_code` exists. If you do not know how to configure a channel,
+> In the previous example we assume the channel `my_channel_code` exists. If you do not know how to configure a channel,
 please refer to [Channels section](./Fundamentals#channels).
+
+## Sending a message from console
+
+A command line interface is provided to easily integrate this framework from the sysadmin point of view:
+
+`bin/magento msp:notifier:send my_channel_code "Hello world!"`

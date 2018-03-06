@@ -14,4 +14,6 @@
 
 [Writing Custom Adapters](./Developers-CustomAdapter)
 
+[System Templates](./Developers-Templates)
+
 [API / Web API](./Developers-RestAPI)

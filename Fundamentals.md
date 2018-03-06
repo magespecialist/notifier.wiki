@@ -46,4 +46,3 @@ You can use the test message feature:
 <img src="images/channels/test_message.png" />
 
 If you correctly configured you channel you should receive a test message in few seconds.
-

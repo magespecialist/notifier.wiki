@@ -36,4 +36,4 @@ composer require msp/module-notifier msp/module-notifier-template
 bin/magento setup:upgrade
 ```
 
-Of course you must be aware of each module responsability, otherwise you will probably missing some needed feature.
+> Of course you must be aware of each module responsibility, otherwise you will probably missing some needed feature.
