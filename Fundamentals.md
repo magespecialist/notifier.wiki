@@ -31,7 +31,7 @@ Channels can be directly added from Magento backend.
 
 1. Open `System > MageSpecialist Notifier > Manage Channels`
 2. Click the **small arrow** in `New Channel` button and select the adapter type for your channel:
-<img src="images/channels/menu_new.png" />
+<img src="images/channels/menu_new.png" /><br />
 3. Fill in the general information paying attention to **identifier uniqueness**.
 Identifiers should be alphanumeric only without spaces.
 4. Each adapter may require some additional and specific parameter. Check the adapter's guide if you need further information.
