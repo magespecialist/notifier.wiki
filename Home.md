@@ -22,4 +22,4 @@ bin/magento setup:upgrade
 
 Open your admin under `System > MSP Notifier` menù and enjoy it ;)
 
-
+<img src="images/system_menu.png" />
