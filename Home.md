@@ -11,15 +11,18 @@ You can decide to install the whole set of modules or just the ones you need.
 
 Each single component is provided with a **full set of SPI and API** allowing extensibility and features replacements with guaranteed backward compatibility.
 
-# Quick and dirty
+# Oh, come on dude... I have no time to read the whole wiki. 
 
-Ok, if you do not have time to read this wiki... here you have the short version:
+Ok, if you do not have time to read this wiki I have to warn you that you are missing out :P
+
+Here you have the short version:
 
 ```
 composer require msp/module-notifier-all
 bin/magento setup:upgrade
 ```
 
-Open your admin under `System > MSP Notifier` menù and enjoy it ;)
+Open your admin under `System > MSP Notifier` menù and enjoy it ;)<br />
+If you need to understand how does it work... then you need to read this wiki. Sit down, grab a cup of tea and read it.
 
 <img src="images/system_menu.png" />
