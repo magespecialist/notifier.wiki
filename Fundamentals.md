@@ -5,7 +5,7 @@ MSP Notifier is based on two main entities:
 - Adapters
 - Channels
 
-Each adapter and each channel have a unique alphanumeric `identifier` that yuo can use to reference them.
+Each adapter and each channel have a unique alphanumeric `identifier` that you can use to reference them.
 
 ## Adapters
 
@@ -18,12 +18,13 @@ If you need to **add more adapters you can do it**, but if you are not a Magento
 
 ## Channels
 
-A channel basically is an **adapter configured** with a certain set of parameters.
+A channel is basically an **adapter configured** with a certain set of parameters.
 
-If we want for example to send a **Telegram message** to an imaginary user **John Doe**, we should create a channel
+Example:<br />
+If we want to send a **Telegram message** to an imaginary user **John Doe**, we should create a channel
 over the `Telegram` adapter and configure it with John Doe `chat_id` destination.
 
-We can have multiple channels using the same adapter.
+We can have multiple channels using the same adapter, so if you need multiple channels setup or recipients, you can do it.
 
 ### Adding new channels
 
