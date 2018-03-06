@@ -6,6 +6,12 @@
 
 [Fundamentals](./Fundamentals)
 
+[Templates](./Templates)
+
 # For developers
 
-[Basic](./developers-Basic)
+[Basic](./Developers-Basic)
+
+[Writing Custom Adapters](./Developers-CustomAdapter)
+
+[API / Web API](./Developers-RestAPI)

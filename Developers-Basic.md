@@ -27,7 +27,5 @@ public function execute()
 }
 ``` 
 
-## Sending messages via API
-
-A full set of REST API is available covering the main features.<br />
-Please check `vendor/msp/module-notifier-api/etc/webapi.xml` file for a full list of web API.
+In the previous example we assume the channel `my_channel_code` exists. If you do not know how to configure a channel,
+please refer to [Channels section](./Fundamentals#channels).
