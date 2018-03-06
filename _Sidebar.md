@@ -1,11 +1,11 @@
 # Overview
 
-[Intro](./Home.md)
+[Intro](./Home)
 
-[Installation](./Installation.md)
+[Installation](./Installation)
 
-[Fundamentals](./Fundamentals.md)
+[Fundamentals](./Fundamentals)
 
 # For developers
 
-[Basic](./developers/Basic.md)
+[Basic](./developers-Basic)
