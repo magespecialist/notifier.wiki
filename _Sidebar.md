@@ -5,3 +5,7 @@
 [[Installation]]
 
 [[Fundamentals]]
+
+# For developers
+
+[[developers/Basic]]
