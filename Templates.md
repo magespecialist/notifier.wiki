@@ -7,9 +7,7 @@ GitHub Source: https://github.com/magespecialist/notifier-template
 
 ## Introduction
 
-In more complex scenarios you may need to have messages templates to easily handle you notification system.
-For this purpose we provided a Twig integration for MSP_Notifier.
-
+This module provides an integration with TWIG templates in order to simplify the notification messages management.<br />
 Adding or modifying a template can be done **both from code and Magento backend**.
 
 Templates provided via code are called `System Templates`, while templates modified or provided from Magento backend are called `Database Templates`.
@@ -24,21 +22,21 @@ Login your Magento backend and open `System > MageSpecialist Notifier > Template
 
 Fields:
 
-- **Template Name**: Feel free to type in whatever you like. But we suggest to use a descriptive name
+- **Template Name**: Feel free to type in whatever you like, but we suggest to use a descriptive name
 - **Identifier**: This is a unique identifier we can use to reference this identifier
-- **Adapter Code**: Select an adapter if this template must be used with a specific adapter only, otherwise leave `- Generic -`
+- **Adapter Code**: Select an adapter only if this template must be used with a specific adapter, otherwise leave `- Generic -`
 - **Template**: A twig template. Variables will be provided depending on the context
-    - If you do not want to start a template from scratch and copy it from an existing `System Template`, you can select one and click `Copy`
+    - If you do not want to start a template from scratch, you can copy it from an existing `System Template`. Select from the dropdown and click `Copy`
 
 > Notes on **Identifier** field:
-> If you have `msp/module-notifier-event` package installed and you want to create a template for a Magento event,
-> then you must use `event:event_name` as identifier. E.g.: `event:admin_user_authenticate_after`.
+> If you have `msp/module-notifier-event` package installed and you want to create a template for a Magento event notification,
+> then you must use `event:event_name` as identifier (e.g.: `event:admin_user_authenticate_after`).
 
 ## Variables
 
-A set of system variables is provided from basic package. Click [here](./Developers-Templates#Variables) to see, in the developer section, how to define new system wide variables.  
+A set of system variables is provided from basic package. Click [here](./Developers-Templates#Variables) to see, in the developer section, how to define new system variables.  
 
-System wide variables:
+System variables:
 
 - `_store`: Current store object
 - `_ip`: Remote IP 

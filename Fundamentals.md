@@ -37,6 +37,9 @@ Channels can be directly added from Magento backend.
 Identifiers should be **alphanumeric only** and **without spaces**.
 4. Each adapter may require some additional and specific parameter. Check the adapter's guide if you need further information.
 
+> If you have `msp/module-notifier-queue` installed, you will see some additional parameters in the **Message queueing** section.
+> Click [here](./Queue) to see how to handle asynchronous messages.
+
 ### Testing a channel
 
 After a channel is configured, you may want to test it to make sure everything is fine.

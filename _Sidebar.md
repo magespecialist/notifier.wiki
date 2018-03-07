@@ -8,6 +8,10 @@
 
 [Templates](./Templates)
 
+[Asynchronous Queue](./Queue)
+
+[Events Driven Notifications](./Events)
+
 # For developers
 
 [Basic](./Developers-Basic)

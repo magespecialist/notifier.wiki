@@ -2,9 +2,9 @@
 
 ## Programmatically sending template based messages
 
-If you need to directly use a template to send a message from your custom code, you can use `MSP\NotifierTemplateApi\Api\SendMessageInterface`.
+If you need to send a message from your custom code using a template, you can use `MSP\NotifierTemplateApi\Api\SendMessageInterface`.
 
-This interface is an extended version of `MSP\NotifierApi\Api\SendMessageInterface` allowing to specify a template ID and parameters instead of a simple message.
+This interface is an extended version of `MSP\NotifierApi\Api\SendMessageInterface` allowing you to specify a template and a set of parameters instead of a simple message.
 
 Usage example:
 
@@ -53,12 +53,11 @@ As you can easily imagine, variables in the TWIG template are provided by the 3r
 public function execute(string $channelCode, string $template, array $params = []): bool;
 ```
 
-But you also probably noticed that in the previous example variable `_store` was not directly passed.
-
-`MSP_NotifierTemplate` provides an injectable mechanism for global variables.
+As you may have noticed in the previous example, the variable `_store` was not passed by `$params`.
+This is because `MSP_NotifierTemplate` provides an injectable mechanism for global variables.
 
 If you inspect `MSP\NotifierTemplate\Model\VariablesDecorator\CoreVariables` (click [here](//github.com/magespecialist/notifier-template/blob/master/Model/VariablesDecorator/CoreVariables.php) for source code),
-you will see how easily we are injecting global variables.
+you will see how we are injecting global variables.
 
 ### Adding a new variable decorator
 
@@ -83,8 +82,8 @@ Example of DI registration:
 
 ## Adding a new System Template
 
-A `System Template` is a template declared in your code. You may need this approach, other than defining from backend, if
-you want to provide a specific template for a custom feature you are developing and you want it bundled with your code.
+A `System Template` is a template included in your module. You may prefer this approach if
+you want to provide a specific template bundled with your code.
 
 `System Templates` can be defined and overridden through an XML file called `msp_notifier_template.xml` in your `etc` folder.
 

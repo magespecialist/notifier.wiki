@@ -1,13 +1,13 @@
 # For Developers: Writing a custom adapter
 
-MSP Notifier comes with a set of ready adapter provided by `msp/module-notifier-core-adapters`, but if you need to write your own
-adapter, you can do it and inject it via DI in the main engine.
+MSP Notifier comes with a set of adapter provided by `msp/module-notifier-core-adapters`, but you are free to write your own
+adapter and add it system wide.
 
 > Click [here](//github.com/magespecialist/notifier-core-adapters) to see a full working example. 
 
 ## How to write it
 
-When writing a new adapter you will need to define all the following entities:
+Entities you need to define while writing a new adapter:
 
 - Adapter Engine
 - Form Modifier for custom parameters
@@ -16,29 +16,29 @@ When writing a new adapter you will need to define all the following entities:
 
 ## Adapter engine
 
-An adapter engine is a simple class implementing `MSP\Notifier\Model\AdapterEngine\AdapterEngineInterface`.<br />
-This class is responsible for taking a message and delivering it to its destination.
+An adapter engine is a class implementing `MSP\Notifier\Model\AdapterEngine\AdapterEngineInterface`.<br />
+This class is responsible for **taking a message and delivering it to its destination**.
 
-It usually has a single `execute` public method with the following prototype:
+It has a single `execute` public method with the following prototype:
 
 `public function execute(string $message, array $params = []): bool`
 
 > Check [Telegram Adapter](//github.com/magespecialist/notifier-core-adapters/blob/master/Model/AdapterEngine/Telegram.php) for a working example.
 
-This method **MUST** do three fundamental tasks:
+This method **MUST** do at least three tasks:
 
-- Deliver the message in `$message` with configuration parameters from `$params`
+- Deliver the message (defined by `$message`) using a configuration (defined by `$params`)
 - Return `true` in case of success
 - **Throw an exception** in case of failure
 
-**Please note:** that this method should never return `false`. In case of failure **it MUST throw an exception**.
+**IMPORTANT:** this method should never return `false`. In case of failure **it MUST throw an exception**.
 
 ### Parameters
 
-The array parameter in `$params` comes from your channel's configuration specific parameters.
+The variable `$params` is an associative array and it comes from your **channel's configuration**.
 
-If we take the Telegram adapter as example we can see it requires, other than the message itself, a `token` and a `chat_id`.
-We will find these parameters directly inside `$params` as hash:
+If we take as an example the Telegram adapter, we can see it requires a `token` and a `chat_id`.
+We will find these parameters inside `$params` as a hash:
 
 ```
 array(
@@ -53,10 +53,11 @@ array(
 
 ## Form Modifier for custom parameters
 
-Every adapter may need **additional parameters** to be configured, for example an `email` adapter will require a recipient email as
+Each adapter may need **additional parameters** to work. A hypothetical `email` adapter will require a recipient email as
 well as a `telegram` adapter will require a `token` and a `chat_id` to deliver its message.
 
-In order to make each adapter independent and 100% flexible, we provided a `DataProvider` modifier mechanism.
+In order to make each adapter independent and 100% flexible, we provided a `DataProvider` modifier mechanism to inject custom
+fields in the form configuration.
 
 Example:
 
@@ -79,14 +80,14 @@ Example:
 Your custom DataProvider class must:
 
 - Implement `MSP\Notifier\Model\Channel\ModifierInterface`
-- Define a method `getAdapterCode` returning the code of the adapter you are referring
-- Define a `modifyMeta` and `modifyData` as required by Magento Modifiers.
+- Define a method `getAdapterCode` returning the code of the adapter you are referring to
+- Define a `modifyMeta` and `modifyData` as required by Magento Modifiers
 
-Your parameters specific list and configuration will be provided as UI Form component structure, from `modifyMeta` method.
+Your parameters list and configuration will be provided as UI Form component structure, from `modifyMeta` method.
 
 > Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/Ui/DataProvider/Form/Channel/Modifier/Telegram.php) to see a working example.
 
-Additional parameters will be automatically added to your channel configuration page when your adapter will be selected.
+Additional parameters will be automatically added to your channel configuration form when your adapter will be selected.
 
 Example for Telegram adapter:
 
@@ -94,11 +95,10 @@ Example for Telegram adapter:
 
 ## Validators
 
-You may need to check if your adapters parameters are correctly defined when receiving them for a channel.
 Params validation can be defined both via `VirtualType` and concrete class. A set of basic validation is provided with
 the core package, but you are free to write your own validator.
 
-The following example is a check for required message and parameters:
+The following example is a check to make sure all the parameters are defined and your message is not empty:
 
 ```
 <virtualType name="My\NameSpace\Model\AdapterEngine\ParamsValidator\MyAdapter\Required"
@@ -147,8 +147,7 @@ Validators MUST:
 `AdapterEngineInterface` classes should never be called directly (unless you know exactly what you are doing).
 They are handled by `MSP\Notifier\Model\AdapterRepository` and therefore injected in it via `di.xml`.
 
-As final step, you must inject this `AdapterEngineInterface` and validators inside the `adapter class` **via
-Magento virtual typing**. Once done you can inject the new adapter inside the `AdapterRepository`.
+As final step, you must create the Adapter itself as Virtual Type and inject it inside `AdapterRepository`.
 
 Example:
 
@@ -173,6 +172,6 @@ Example:
 ...
 ```
 
-This will register a new adapter with code `my_custom_adapter` that will be automatically available in your adapters list.
+This will register a new adapter with code `my_custom_adapter`.
 
 > Check [here](//github.com/magespecialist/notifier-core-adapters/blob/master/etc/di.xml) for a working example.

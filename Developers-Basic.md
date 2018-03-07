@@ -5,7 +5,7 @@
 ## Programmatically sending messages
 
 It may happens you need a direct interface to the lowest level mechanism of **MSP Notifier to directly send a message
-for your own custom code**.
+for your custom code**.
 In this case you may use `MSP\NotifierApi\Api\SendMessageInterface` interface by calling its method `execute`.
  
 ```
