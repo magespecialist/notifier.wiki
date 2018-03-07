@@ -29,6 +29,13 @@ If a template with code `event:your_triggered_event_name` exists, the it will be
 
 Click [here](./Templates) to see how to define templates.
 
+## Message Throttling
+
+In order to avoid a flood of messages under some circumstance, we provided a throttling mechanism based on a **number of messages** and 
+an **amount of time**.
+
+If you define for example `Limit Calls`=100, `Interval`=120, your messages on this rule will be limited to maximum 100 messages each 120 seconds.
+
 ## Message example received through a Telegram channel:
 
 <img src="./images/event_example.png" />
